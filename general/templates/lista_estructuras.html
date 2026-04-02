@@ -1,0 +1,115 @@
+{% extends "base_generic.html" %}
+{% block title %}Estructura orgánica{% endblock %}
+
+{% block content %}
+<br>
+  <div class="row justify-content-center">
+    <div class="row justify-content-center"  style="width:70%">
+    
+      <div class="col-md-6">
+        <h4 class="fw-bold">📁 Unidades de Estructura orgánica</h4>
+        <p class="text-muted mb-0">
+          Gestión de la Estructura orgánica
+        </p>
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a href="{% url 'crear_estructura' %}" class="btn btn-success">
+          ➕ Nueva Unidad de Estructura orgánica
+        </a>
+            <a href="{% url 'index_menu' %}" class="btn btn-secondary">
+          ➕ Salir
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+<br>
+  <div class="row justify-content-center">
+    <div class="card shadow-sm justify-content-center" style="width:70%">
+      <div class="card-body" >
+
+        <div class="d-flex justify-content-center">
+          
+          <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">                    
+                    <thead>
+
+                        <tr>
+                            <th>Código</th>
+                            <th>Estructura orgánica</th>
+                            <th>Unidad Organizacional principal</th>                           
+                            <th>Nombre corto</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for estructura in estructuras %}
+                            <tr>
+                              <td>{{estructura.codigo_unidad}}</td> 
+                              <td>{{estructura.unidad}}</td>  
+                              <td>{{estructura.dependencia_unidad.nombre_unidad}}</td>
+                               
+                                {% if estructura.nombre_corto_unidad %}
+                                    <td>{{estructura.nombre_corto_unidad}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if estructura.correo_unidad %}
+                                    <td>{{estructura.correo_unidad}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                <td class="text-center">
+                                    <a href="{% url 'editar_estructura' estructura.codigo_unidad %}"
+                                        title="Editar estructura">
+                                        ✏️
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                            No hay estructuras orgánicas registradas
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Código</th>
+                            <th>Estructura orgánica</th>
+                            <th>Unidad Organizacional principal</th>   
+                            <th>Nombre corto</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </tfoot>
+        </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+{% endblock %}

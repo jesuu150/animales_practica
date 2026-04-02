@@ -1,0 +1,42 @@
+{% extends 'base_generic.html' %}
+
+{% block content %}
+
+    
+
+<main>
+    <div class="text-center">
+        <div class="d-flex justify-content-center">
+            <br>
+            <br>
+            <div><h1 class="text-center">Ingresar al sistema</h1></div>
+            <br>
+        </div>
+    </div>
+    <br>
+
+        <div class="container text-center" style="width: 315; align-content: center;">
+            {{ error }}            
+            <form method="POST"  class="card card-body">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username">Usuario</label>
+                    <input type="text" name="username" id="username" class="form-control" placeholder="Escriba su username">
+                </div>
+                <div class="mb-3">
+                    <label for="username">Contraseña</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Escriba su Password">
+                </div>    
+                <div class="row" style="align-items: center;">            
+                    <div class="col">
+                        <button class="btn btn-primary"><img src="../../media/biblioteca/iconos/login.png">&nbsp; Ingresar</button>
+                    </div>
+                    <div class="col">
+                        <a href="{% url 'index' %}" class="button btn btn-primary"><img src="../../media/biblioteca/iconos/cancelar.png">&nbsp; Terminar</a>
+                    </div>
+                </div>
+            </form>
+    </div>
+</main>
+
+{% endblock %}

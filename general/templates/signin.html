@@ -1,0 +1,83 @@
+{% extends 'base_generic.html' %}
+
+{% block content %}
+
+
+<style>
+    table {
+        width: 350px;
+        border-collapse: none;
+        margin: 20px auto;
+    }
+    
+</style>
+    
+<br>
+<main class="container">  
+    <div class="row" >
+        <div class="container ">
+            <h1 class="text-center">Ingresar al sistema</h1>
+
+            {{ error }}            
+            <form method="POST"  class="text-center ">
+                <table>
+                    <tr>
+                    <th>
+                {% csrf_token %}
+                <div class="mb-3" >
+                    <label for="username">Usuario</label>
+                    <input type="text" name="username" id="username" class="form-control" placeholder="Escriba su usernames" size="30">
+                    
+                </div>
+            </th>
+            </tr>
+            <tr>
+            <th>
+                <div class="mb-3">
+                    <label for="username">Contraseña</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Escriba su Password" size="30">
+                    <br><a href="#" id="mostrar">Mostrar/Ocultar Contraseña</a>
+                
+                </div> 
+            </th>
+        </tr>
+            <tr>
+                <th>   
+                <div class="row" style="align-items: center;">            
+                    <div class="col">
+                        <button class="btn btn-primary"><img src="../../media/biblioteca/iconos/login.png">&nbsp; Ingresar</button>
+                    </div>
+                    
+                    <div class="col">
+                        <a href="{% url 'index' %}" class="button btn btn-primary"><img src="../../media/biblioteca/iconos/cancelar.png">&nbsp; Terminar</a>
+                    </div>
+                </div>
+            </form>
+</th>
+</tr>
+    <tr>
+        <th> 
+   <a href="{% url 'reset_password_g' %}" ><img src="../../media/biblioteca/iconos/cancelar.png">&nbsp; Olvido su Contraseña?</a>
+        </div>
+    </div>
+</main>
+</td>
+</tr>
+</table>
+      
+    <script>
+        let p = document.getElementById('mostrar');
+        p.onclick = mostrara
+        const password = document.getElementById('password');
+        function mostrara(){
+            if(password.type === 'password'){
+                password.type = 'text';
+            }
+            else{
+                password.type = 'password'
+            }
+        }
+      </script>
+</main>
+
+{% endblock %}

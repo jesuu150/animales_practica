@@ -1,0 +1,83 @@
+{% extends "base_generic.html" %}
+{% block title %}Zonas{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Zona,Nueva Zona" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <!-- SEDE -->
+            <div class="col-md-6 mb-3">
+              {{ form.sede.label_tag }}
+              {{ form.sede }}
+              {% if form.sede.errors %}
+                <div class="text-danger small">
+                  {{ form.sede.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+            <!-- NOMBRE -->
+            <div class="col-md-6 mb-3">
+              {{ form.nombre.label_tag }}
+              {{ form.nombre }}
+
+            </div>
+
+            <!-- CORDENADA -->
+            <div class="col-md-4 mb-3">
+              {{ form.coordenada.label_tag }}
+              {{ form.coordenada }}
+            </div>
+
+            
+            <!-- DESCRIPCION -->
+            <div class="col-md-8 mb-3">
+              {{ form.descripcion.label_tag }}
+              {{ form.descripcion }}
+            </div>
+
+
+
+          <!-- BOTONES -->
+          <div class="d-flex justify-content-end gap-2">
+            <a href="{% url 'lista_zonas' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una sede',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

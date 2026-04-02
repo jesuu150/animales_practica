@@ -1,0 +1,107 @@
+{% extends "base_generic.html" %}
+{% block title %}Bloques{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Bloque,Nuevo Bloque" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <!-- NOMBRE -->
+            <div class="col-md-5 mb-3">
+              {{ form.nombre.label_tag }}
+              {{ form.nombre }}
+            </div>
+
+            <!-- ZONA -->
+            <div class="col-md-7 mb-3">
+              {{ form.zona.label_tag }}
+              {{ form.zona }}
+              {% if form.zona.errors %}
+                <div class="text-danger small">
+                  {{ form.zona.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+              {{ form.longitud.label_tag }}
+              {{ form.longitud }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+              {{ form.latitud.label_tag }}
+              {{ form.latitud }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+              {{ form.altitud.label_tag }}
+              {{ form.altitud }}
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+              {{ form.area.label_tag }}
+              {{ form.area }}
+            </div>
+
+
+            <div class="col-md-3 mb-3">
+              {{ form.perimetro.label_tag }}
+              {{ form.perimetro }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+              {{ form.coordenadas.label_tag }}
+              {{ form.coordenadas }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <!-- BOTONES -->
+               <br>
+              <div class="d-flex justify-content-center gap-2">
+                <a href="{% url 'lista_bloques' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </div>
+
+          </div>
+
+
+
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

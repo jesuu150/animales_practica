@@ -1,0 +1,137 @@
+{% extends "base_generic.html" %}
+{% block title %}Sedes{% endblock %}
+
+{% block content %}
+<br>
+  <div class="row justify-content-center">
+    <div class="row justify-content-center"  style="width:70%">
+    
+      <div class="col-md-6">
+        <h4 class="fw-bold">📁 Sedes</h4>
+        <p class="text-muted mb-0">
+          Gestión de Sedes
+        </p>
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a href="{% url 'crear_sede' %}" class="btn btn-success">
+          ➕ Nueva Sede
+        </a>
+            <a href="{% url 'index_menu' %}" class="btn btn-secondary">
+          ➕ Salir
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+<br>
+  <div class="row justify-content-center">
+    <div class="card shadow-sm justify-content-center" style="width:70%">
+      <div class="card-body" >
+
+        <div class="d-flex justify-content-center">
+          
+          <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">                    
+                    <thead>
+
+                        <tr>
+                            <th>Sede</th>
+                            <th>Ubicación</th>
+                            <th>Dirección</th>
+                            <th>Correo</th>
+                            <th>Contacto</th>
+                            <th>Telefono</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sede in sedes %}
+                            <tr>
+                                <td>{{sede.nombre_sede}}</td>
+                                {% if sede.ciudad %}
+                                    <td>{{sede.ciudad}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if sede.direccion %}
+                                    <td>{{sede.direccion}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if sede.correo %}
+                                    <td>{{sede.correo}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if sede.contacto %}
+                                    <td>{{sede.contacto}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if sede.telefono %}
+                                    <td>{{sede.telefono}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if sede.activa %}
+                                    <td>Activa</td>
+                                {% else %}
+                                    <td>Inactiva</td>
+                                {% endif %}
+                                <td class="text-center">
+                                    <a href="{% url 'editar_sede' sede.id_sede %}"
+                                        title="Editar Sede">
+                                        ✏️
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">
+                            No hay sedes registradas
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Sede</th>
+                            <th>Ubicación</th>
+                            <th>Dirección</th>
+                            <th>Correo</th>
+                            <th>Contacto</th>
+                            <th>Telefono</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </tfoot>
+        </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'base_generic.html' %}
+
+{% block content %} 
+
+
+<!--Register--> 
+<main>
+
+    <div style="height: 20px;"></div>
+    <div></div>
+        <div class="container text-center">
+            <div class="d-flex justify-content-center">
+                <br>
+                <div><h1 class="text-center">Registro de Usuarios</h1></div>
+                <br>
+            </div>
+        </div>
+        <div style="height: 20px;"></div>
+    <div class="container text-center" style="width: 450; align-content: center;">
+        {{ error }}            
+        <form method="POST"  class="card card-body">
+
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <td><label for="docum">Doumento de identidad</label></td>
+                        <td><input type="text" name="docum" id="docum" class="form-control" placeholder="Sin puntos ni comas" required></td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="username">Username</label></td>
+                        <td><input type="text" name="username" id="username" class="form-control" placeholder="Escriba nombre de usuario" required></td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="password">Password "</label></td>
+                        <td><input type="password" name="password1" id="password1" initial="" minlength="12" class="form-control" placeholder="Ingrese su contraseña segura" required></td>
+                        <td><input style="margin-left:20px;" type="checkbox" id="mostrar_contrasena1" title="clic para mostrar contraseña"/>&nbsp;&nbsp;Mostrar Contraseña</div></td>
+                        
+                    </tr>
+                    <tr>
+                        <td><label for="password">Confirm password</label></td>
+                        <td><input type="password" name="password2" id="password2" class="form-control" placeholder="Confirme su contraseña" required></td>
+                        <td><input style="margin-left:20px;" type="checkbox" id="mostrar_contrasena2" title="clic para mostrar contraseña"/>&nbsp;&nbsp;Mostrar Contraseña</div></td>
+                    </tr>
+               
+                </table>
+                
+                <div class="text-center">
+                    <h6 ><strong>Estado Inactivo</strong></h6>           
+                    <input name="is_active" type="hidden" value="false" />
+                    <br>
+                </div>
+
+                <div class="row text-center">
+                    <h6 ><strong>Política de contraseña segura</strong></h6>
+                    <p><strong>1.  </strong> Mínimo 12 caracteres, <strong>2.  </strong> Mínimo 1 Mayúscula, <strong>3.  </strong> Mínimo 1 Minúscula, <strong>4.  </strong> Mínimo 1 Número, <strong>5.  </strong> Mínimo 1 Caracter especial</p>
+                </div>
+
+                <div class="row text-center">            
+                    <div class="col">
+                        <button class="btn btn-primary"><img src="../../media/biblioteca/iconos/guardar.png">&nbsp; Guardar</button>
+                    </div>
+                    <div class="col">
+                        <a href="{% url 'index' %}" class="button btn btn-primary"><img src="../../media/biblioteca/iconos/cancelar.png">&nbsp; Terminar</a>
+                    </div>
+                </div>                
+                <p class="text-center">Si ya tiene una cuenta, <a href="{% url 'login' %}">Ingresar</a> para loguearse.</p>
+
+            </form>
+            
+        </div>
+        
+</main>
+<script src="js/jquery-3.2.1.min.js" type="text/javascript"></script>
+
+<script>
+$(document).ready(function () {
+  $('#mostrar_contrasena1').click(function () {
+    if ($('#mostrar_contrasena1').is(':checked')) {
+      $('#password1').attr('type', 'text');
+    } else {
+      $('#password1').attr('type', 'password');
+    }
+  });
+});
+</script>
+
+<script>
+$(document).ready(function () {
+  $('#mostrar_contrasena2').click(function () {
+    if ($('#mostrar_contrasena2').is(':checked')) {
+      $('#password2').attr('type', 'text');
+    } else {
+      $('#password2').attr('type', 'password');
+    }
+  });
+});
+</script>
+
+
+
+{% endblock %}
+
+
+</body>
+</html>

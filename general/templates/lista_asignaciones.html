@@ -1,0 +1,171 @@
+{% extends "base_generic.html" %}
+{% block title %}Asignación de Empleados a Cargos{% endblock %}
+
+{% block content %}
+<br>
+  <div class="row justify-content-center">
+    <div class="row justify-content-center"  style="width:70%">
+    
+      <div class="col-md-6">
+        <h4 class="fw-bold">📁 Asignación de Empleados a Cargos</h4>
+        <p class="text-muted mb-0">
+          Gestión de Asignación de Empleados a Cargos
+        </p>
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a href="{% url 'crear_asignacion' %}" class="btn btn-success">
+          ➕ Nueva Asignación
+        </a>
+            <a href="{% url 'index_menu' %}" class="btn btn-secondary">
+          ➕ Salir
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+<br>
+  <div class="row justify-content-center">
+    <div class="card shadow-sm justify-content-center" style="width:70%">
+      <div class="card-body" >
+
+        <div class="d-flex justify-content-center">
+          
+          <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">                    
+                    <thead>
+
+                        <tr>
+                            <th>Sede</th>
+                            <th>Unidad</th>
+                            <th>Cargo</th>
+                            <th>Funcionario</th>
+                            <th>Correo</th>
+                            <th>Fecha de asignación</th>
+                            <th>Fecha de finalización</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for asignacion in asignaciones %}
+                            <tr>
+                                <td>{{asignacion.cargo.sede}}</td>
+                                <td>{{asignacion.cargo.unidad_estructura}}</td>
+                                <td>{{asignacion.cargo.cargo}}</td>
+                                <td>{{asignacion.funcionario}}</td>
+                                {% if asignacion.correo_cargo %}
+                                    <td>{{cargo.correo_cargo}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if asignacion.fecha_cont %}
+                                    <td>{{asignacion.fecha_cont}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if asignacion.fecha_retiro %}
+                                    <td>{{asignacion.fecha_retiro}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if asignacion.estado %}
+                                    <td>Si</td>
+                                {% else %}
+                                    <td>No</td>
+                                {% endif %}
+
+                                <td class="text-center">
+                                    <a href="{% url 'editar_asignacion' asignacion.id_func_cargo %}"
+                                        title="Editar Asignación">
+                                        ✏️
+                                    </a>
+
+                                    {% if asignacion.estado %}
+                                        <a href="#" onclick="inactiva_asignacion({{ asignacion.id_func_cargo }})" 
+                                            title="Terminar Asignación">
+                                            ❌
+                                        </a>
+                                    {% else %}
+                                        {% if not asignacion.fecha_retiro %}
+                                            <a href="{% url 'activar_asignacion' asignacion.id_func_cargo %}"
+                                                title="Activar Asignación">
+                                                ✔️
+                                            </a>
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">
+                            No hay asignaciones registradas
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Sede</th>
+                            <th>Unidad</th>
+                            <th>Cargo</th>
+                            <th>Funcionario</th>
+                            <th>Correo</th>
+                            <th>Fecha de asignación</th>
+                            <th>Fecha de finalización</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+
+                    </tfoot>
+        </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+
+        <script>
+            function inactiva_asignacion(pk){
+                console.log(pk)
+                Swal.fire({
+                    "title":"¿Confirma la terminación de la asignación al cargo?",
+                    "text" : "Esta acción no se puede devolver",
+                    "icon" : "question",
+                    "showCancelButton":true,
+                    "confirmButtonText": "Inactivar",
+                    "cancelButtonText": "Salir",
+
+                })
+
+                .then(function(result) {
+                    if (result.isConfirmed) {
+                        // Hicieron click en "Sí"
+                        window.location.href="../asignaciones/inactivar/"+pk
+                        
+                    }
+                })
+            }
+        </script>
+
+
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base_generic.html" %}
+{% block title %}Estructura Orgánica{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Unidad de Estructura Orgánica,Nueva Unidad de Estructura Orgánica" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+              {{ form.dependencia_unidad.label_tag }}
+              {{ form.dependencia_unidad }}
+            </div>
+
+            <!-- NOMBRE -->
+            <div class="col-md-6 mb-3">
+              {{ form.unidad.label_tag }}
+              {{ form.unidad }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.nombre_corto_unidad.label_tag }}
+              {{ form.nombre_corto_unidad }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+              {{ form.correo_unidad.label_tag }}
+              {{ form.correo_unidad }}
+            </div>
+
+          <!-- BOTONES -->
+          <div class="d-flex justify-content-end gap-2">
+            <a href="{% url 'lista_estructuras'  %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

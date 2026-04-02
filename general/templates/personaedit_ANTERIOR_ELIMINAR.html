@@ -1,0 +1,132 @@
+{% extends 'base_generic.html' %}
+
+{% block content %}
+    {% load crispy_forms_tags %}
+    {% load static %}
+        <main class="container">
+            <div class="row" >
+                <div class="col-auto offset-md-3 mt-5">
+                    <h1 class="text-center">{{ titulo }}</h1>
+
+                    {{ error }}            
+                        <form method="POST" role="form",  enctype="multipart/form-data" class="card card-body">
+
+                            {% csrf_token %}
+
+                            <table>
+                                <tr>
+                                    <td><strong>Tipo de documento *</strong></td>
+                                    <td>{{ form.tipodoc }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Numero de identificación *</td>
+                                    <td><input type="text" name="identificacion" id="identificacion" value="{{ persona.identificacion }}" readonly></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Nombre *</td>
+                                    {% if persona.nombre %} 
+                                    <td><input type="text" name="nombre" id="nombre" value="{{ persona.nombre }}" required></td>
+                                    {% else %}
+                                        <td><input type="text" name="nombre" maxlength="50" value="{{ request.user.first_name }}"  required id="id_nombre"></td> 
+                                    {% endif %}
+                                    
+                             </tr>
+                            <tr>
+                                <td>Apellidos *</td>
+                                {% if persona.apellidos %} 
+                                    <td><input type="text" name="apellidos" id="apellidos" value="{{ persona.apellidos }}" required></td>
+                                {% else %}
+                                    <td><input type="text" name="apellidos" maxlength="50" value="{{ request.user.last_name }}"  required id="id_apellidos"></td> 
+                                {% endif %}
+
+
+                            </tr>
+                            <tr>
+                                <td>{{ form.fecha_nacimiento.label_tag }} *</td>
+                                <td>{{ form.fecha_nacimiento }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.ciudad.label_tag }} *</td>
+                                <td>{{ form.ciudad }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.direccion.label_tag }} *</td>
+                                <td>{{ form.direccion }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.barrio.label_tag }} *</td>
+                                <td>{{ form.barrio }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.correo_personal.label_tag }}</td>
+                                <td>{{ form.correo_personal }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.correo_institucional.label_tag }}</td>
+                                <td>{{ form.correo_institucional }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.telefono_fijo.label_tag }}</td>
+                                <td>{{ form.telefono_fijo }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.celular.label_tag }} *</td>
+                                <td>{{ form.celular }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.nombre_contacto.label_tag }} *</td>
+                                <td>{{ form.nombre_contacto }}</td>
+                            </tr>
+                            <tr>
+                                <td>{{ form.celular_contacto.label_tag }} *</td>
+                                <td>{{ form.celular_contacto }}</td>
+                            </tr>
+                                <tr>
+                                    <td>Imágen</td>
+                                    <td>{{ form.image }}</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input type="hidden" name="user" id="user" value="{{ request.user.username }}"></td>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br>
+
+                            <div class="d-flex justify-content-around">
+                                
+                                <a href="{% url 'index_menu' %}" class="button btn btn-success"><img src="../../media/biblioteca/iconos/cancelar.png">&nbsp;Cancelar</a>
+                                <button type="submit" class="button btn btn-success"><img src="../../media/biblioteca/iconos/guardar.png">&nbsp;Guardar</button>
+                                                            
+                            </div>
+                            <br>
+
+                        </form>
+
+                </div>
+            </div>
+        </main> 
+   
+{% endblock %}
+{% block js %}
+        <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            $("#departamento").val("{{persona.departamento}}").chained();
+            $("#ciudad").val("{{persona.ciudad}}").chained();
+            $("#ciudad").chained("#departamento");
+        </script>
+        {% if messages%}
+                {% for m in messages %}
+                        <script>        
+                                Swal.fire({
+
+                                "text" : "{{ m }}",
+                                "icon" : "success",
+                                })
+                        </script>
+                {% endfor %}
+        {% endif %}
+{% endblock %}
+</body>
+</html>

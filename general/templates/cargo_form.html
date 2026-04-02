@@ -1,0 +1,92 @@
+{% extends "base_generic.html" %}
+{% block title %}Cargos{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-7">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Cargo,Nuevo Cargo" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <div class="col-md-5 mb-3">
+              {{ form.sede.label_tag }}
+              {{ form.sede }}
+            </div>
+
+            <!-- NOMBRE -->
+            <div class="col-md-7 mb-3">
+              {{ form.unidad_estructura.label_tag }}
+              {{ form.unidad_estructura }}
+            </div>
+
+            <div class="col-md-9 mb-3">
+              {{ form.cargo.label_tag }}
+              {{ form.cargo }}
+            </div>
+            <div class="col-md-3 mb-3">
+              {{ form.cargo_nombre_corto.label_tag }}
+              {{ form.cargo_nombre_corto }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.correo_cargo.label_tag }}
+              {{ form.correo_cargo }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="form-check mt-4">                
+                {{ form.directivo }}
+                {{ form.directivo.label_tag }}
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="form-check mt-4">
+                {{ form.activo }}
+                {{ form.activo.label_tag }}
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+          <!-- BOTONES -->
+              <div class="d-flex justify-content-end gap-2">
+                <a href="{% url 'lista_cargos'  %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </div>
+
+
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

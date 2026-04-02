@@ -1,0 +1,195 @@
+{% extends "base_generic.html" %}
+{% block title %}Espacios Físicos{% endblock %}
+
+{% block content %}
+<br>
+  <div class="row justify-content-center">
+    <div class="row justify-content-center"  style="width:75%">
+    
+      <div class="col-md-6">
+        <h4 class="fw-bold">📁 Espacios Físicos</h4>
+        <p class="text-muted mb-0">
+          Gestión de Espacios Físicos
+        </p>
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a href="{% url 'crear_espacios' %}" class="btn btn-success">
+          ➕ Nuevo Espacio Físico
+        </a>
+            <a href="{% url 'index_menu' %}" class="btn btn-secondary">
+          ➕ Salir
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+<br>
+  <div class="row justify-content-center">
+
+
+        <div class="d-flex justify-content-center">
+          
+          <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">                    
+                    <thead>
+
+                        <tr>
+                            <th>Sede</th>
+                            <th>Zona</th>
+                            <th>Bloque</th>
+                            <th>Espacio Físico</th>                            
+                            <th>Descripción</th>
+                            <th>Largo</th>
+                            <th>Ancho</th>
+                            <th>Área</th>
+                            <th>Puestos</th>
+                            <th>Capacidad</th>
+                            <th>Uso 1</th>
+                            <th>Uso 2</th>
+                            <th>Uso 3</th>
+                            <th>Uso 4</th>
+                            <th>Uso 5</th>
+                            <th>Disponibilidad</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for espacio in espacios %}
+                            <tr>
+                                <td>{{espacio.bloque.zona.sede}}</td>
+                                <td>{{espacio.bloque.zona.nombre}}</td>
+                                <td>{{espacio.bloque.nombre}}</td>
+                                <td>{{espacio.nombre}}</td>
+                                {% if espacio.descripcion %}
+                                    <td>{{espacio.descripcion}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if espacio.largo %}
+                                    <td>{{espacio.largo}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.ancho %}
+                                    <td>{{espacio.ancho}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if espacio.area %}
+                                    <td>{{espacio.area}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                
+                                {% if espacio.puestos %}
+                                    <td>{{espacio.puestos}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.capacidad %}
+                                    <td>{{espacio.capacidad}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.clase %}
+                                    <td>Docencia</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.investigacion %}
+                                    <td>Investigación</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}                                
+                                {% if espacio.laboratorio %}
+                                    <td>Laboratorios</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.eventos %}
+                                    <td>Eventos</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}                                
+                                {% if espacio.bienestar %}
+                                    <td>bienestar</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if espacio.prestamo %}
+                                    <td>Disponible para préstamo</td>
+                                {% else %}
+                                    <td>Solo uso Institucional</td>
+                                {% endif %}
+
+                                {% if espacio.activo %}
+                                    <td>Activo</td>
+                                {% else %}
+                                    <td>Inactivo</td>
+                                {% endif %}
+
+
+                                <td class="text-center">
+                                    <a href="{% url 'editar_espacio' espacio.espacio_id %}"
+                                        title="Editar Espacio Físico">
+                                        ✏️
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="17" class="text-center text-muted">
+                            No hay espacios físicos registradas
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Sede</th>
+                            <th>Zona</th>
+                            <th>Bloque</th>
+                            <th>Espacio Físico</th>                            
+                            <th>Descripción</th>
+                            <th>Largo</th>
+                            <th>Ancho</th>
+                            <th>Área</th>
+                            <th>Puestos</th>
+                            <th>Capacidad</th>
+                            <th>Uso 1</th>
+                            <th>Uso 2</th>
+                            <th>Uso 3</th>
+                            <th>Uso 4</th>
+                            <th>Uso 5</th>
+                            <th>Disponibilidad</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </tfoot>
+        </table>
+
+    </div>
+  </div>
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+{% endblock %}

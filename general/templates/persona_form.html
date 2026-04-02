@@ -1,0 +1,145 @@
+{% extends "base_generic.html" %}
+{% block title %}Personas{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-8">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Pesona,Nueva Persona" }}
+        </h5>
+
+      </div>
+
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <div class="col-md-3 mb-3">
+              {{ form.tipodoc.label_tag }}
+              {{ form.tipodoc }}
+            </div>
+
+            <div class="col-md-2 mb-3">
+              {{ form.identificacion.label_tag }}
+              {{ form.identificacion }}
+            </div>
+
+            <!-- NOMBRE -->
+            <div class="col-md-3 mb-3">
+              {{ form.nombre.label_tag }}
+              {{ form.nombre }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.apellidos.label_tag }}
+              {{ form.apellidos }}
+            </div>
+            <div class="col-md-2 mb-3">
+              {{ form.sexo.label_tag }}
+              {{ form.sexo }}
+            </div>
+
+            <div class="col-md-3 mb-3">
+              {{ form.nivelformacion.label_tag }}
+              {{ form.nivelformacion }}
+            </div> 
+            <div class="col-md-6 mb-3">
+              {{ form.ciudad.label_tag }}
+              {{ form.ciudad }}
+            </div>             
+            <div class="col-md-3 mb-3">
+              {{ form.barrio.label_tag }}
+              {{ form.barrio }}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.direccion.label_tag }}
+              {{ form.direccion }}
+            </div>            
+
+            <div class="col-md-3 mb-3">
+              {{ form.fecha_nacimiento.label_tag }}
+              {{ form.fecha_nacimiento }}
+            </div>            
+          
+            <div class="col-md-4 mb-3">
+              {{ form.correo_personal.label_tag }}
+              {{ form.correo_personal }}
+            </div>
+
+            <div class="col-md-4 mb-3">
+              {{ form.correo_institucional.label_tag }}
+              {{ form.correo_institucional }}
+            </div>            
+            <div class="col-md-4 mb-3">
+              {{ form.telefono_fijo.label_tag }}
+              {{ form.telefono_fijo }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.celular.label_tag }}
+              {{ form.celular }}
+            </div>            
+            <div class="col-md-4 mb-3">
+              {{ form.celular_contacto.label_tag }}
+              {{ form.celular_contacto }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.nombre_contacto.label_tag }}
+              {{ form.nombre_contacto }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+              {{ form.image.label_tag }}
+              {{ form.image }}
+              {% if form.image.errors %}
+                <div class="text-danger small">
+                  {{ form.image.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+           
+          <div class="col-md-6 mb-3">
+
+                {{ form.activo }}
+                {{ form.activo.label_tag }}
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <!-- BOTONES -->
+              <div class="d-flex justify-content-end gap-2">
+                <a href="{% url 'lista_personas' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

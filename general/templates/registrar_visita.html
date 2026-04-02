@@ -1,0 +1,35 @@
+{% extends 'base_generic.html'  %}
+
+{% block content %}
+<main class="container-fluid">  
+    <div class="row" >
+        <div class="container card">
+            <h1 class="text-center">{{ titulo }}</h1>
+        <form method="POST" role="form",  enctype="multipart/form-data" class="form-inline">
+
+            {% csrf_token %}
+
+            <table style="width:100%">
+                {{ form.as_table}}
+
+            </table>
+
+            <div class="d-flex justify-content-around container justify-content-between">
+                <a href="{% url 'lista_visitantes' %}" class="button btn btn-success"> <img src="../../media/biblioteca/iconos/regresar.png"> &nbsp; Cancelar</a> 
+                <button type="submit" class="btn btn-primary"><img src="../../media/biblioteca/iconos/guardar.png"> &nbsp; Guardar</button> 
+            </div>
+
+        </form>
+    </div>
+    </div>   
+
+   
+    <script type="text/javascript">
+
+        $(document).ready(function() {  
+            $('#id_tipodoc').val('1').trigger('change');
+        });
+
+    </script>
+    
+{% endblock %}

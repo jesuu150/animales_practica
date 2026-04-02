@@ -1,0 +1,33 @@
+<!-- mi_template.html -->
+{% extends "base_generic.html" %}
+{% block title %}Errores de Formulario{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+    <h1>Enviar un Mensaje</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- Muestra el formulario -->
+
+        {% if form.errors %}
+            <div class="errorlist">
+                <ul>
+                    {% for field, errors in form.errors.items %}
+                        <li>{{ field }}: {{ errors|join:", " }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+
+        <button type="submit">Enviar</button>
+    </form>
+</div>
+</div>
+</div>
+{% endblock %}

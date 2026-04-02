@@ -1,0 +1,62 @@
+{% extends 'base_generic.html' %}
+
+
+{% block content %}
+<div class="container">
+    <h1>Modificar Usuario: {{ form.instance.username }}</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.username.label_tag }} {{ form.username }}
+        </div>
+        <div class="form-group">
+            {{ form.email.label_tag }} {{ form.email }}
+        </div>
+        <div class="form-group">
+            {{ form.groups.label_tag }} {{ form.groups }}
+        </div>
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a href="{% url 'user_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
+
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+        $('#datostabla').DataTable({
+            dom: 'Bfrtip',
+            responsive: true,
+            
+            buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+            ],
+            "language": {
+
+            "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json",
+            }
+            });
+            var table=$('#datostabla').DataTable({
+                retrieve: true,
+                orderCellsTop: true,
+                fixedHeader: true
+                });
+
+        });
+</script>
+
+{% endblock %}

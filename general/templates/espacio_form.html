@@ -1,0 +1,153 @@
+{% extends "base_generic.html" %}
+{% block title %}Espacios Físicos{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Espacio Físico,Nuevo Espacio Físico" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <!-- NOMBRE -->
+            <div class="col-md-4 mb-3">
+              {{ form.nombre.label_tag }}
+              {{ form.nombre }}
+            </div>
+
+            <!-- BLOQUE -->
+            <div class="col-md-8 mb-3">
+              {{ form.bloque.label_tag }}
+              {{ form.bloque }}
+              {% if form.bloque.errors %}
+                <div class="text-danger small">
+                  {{ form.bloque.errors }}
+                </div>
+              {% endif %}
+            </div>
+
+
+            <div class="col-md-12 mb-3">
+              {{ form.descripcion.label_tag }}
+              {{ form.descripcion }}
+            </div>
+
+            <div class="col-md-2 mb-3">
+              {{ form.largo.label_tag }}
+              {{ form.largo }}
+            </div>
+
+            <div class="col-md-2 mb-3">
+              {{ form.ancho.label_tag }}
+              {{ form.ancho }}
+            </div>
+
+
+            <div class="col-md-2 mb-3">
+              {{ form.area.label_tag }}
+              {{ form.area }}
+            </div>
+            <div class="col-md-3 mb-3">
+              {{ form.puestos.label_tag }}
+              {{ form.puestos }}
+            </div>
+
+            <div class="col-md-2 mb-3">
+              {{ form.capacidad.label_tag }}
+              {{ form.capacidad }}
+            </div>
+
+            <div class="col-md-2 mb-3">
+              <div class="form-check mt-4">
+                {{ form.clase }}
+                {{ form.clase.label_tag }}
+              </div>
+            </div>
+           
+          <div class="col-md-2 mb-3">
+              <div class="form-check mt-4">
+                {{ form.laboratorio }}
+                {{ form.laboratorio.label_tag }}
+              </div>
+            </div>
+         
+          <div class="col-md-3 mb-3">
+              <div class="form-check mt-4">
+                {{ form.investigacion }}
+                {{ form.investigacion.label_tag }}
+              </div>
+            </div>
+           
+            <div class="col-md-2 mb-3">
+              <div class="form-check mt-4">
+                {{ form.eventos }}
+                {{ form.eventos.label_tag }}
+              </div>
+            </div>
+         
+            <div class="col-md-3 mb-3">
+              <div class="form-check mt-4">
+                {{ form.bienestar }}
+                {{ form.bienestar.label_tag }}
+              </div>
+            </div>
+
+          <div class="col-md-3 mb-3">
+              <div class="form-check mt-4">
+                {{ form.prestamo }}
+                {{ form.prestamo.label_tag }}
+              </div>
+            </div>
+            
+          <div class="col-md-2 mb-3">
+              <div class="form-check mt-4">
+                {{ form.activo }}
+                {{ form.activo.label_tag }}
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <!-- BOTONES -->
+              <div class="d-flex justify-content-end gap-2">
+                <a href="{% url 'lista_espacios' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </div>
+
+          </div>
+
+
+
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

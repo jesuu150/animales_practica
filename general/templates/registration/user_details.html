@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+            
+            <form action=""  class="card card-body">
+                <h1 class="text-center">Perfil de Usuario</h1>
+
+                {{ error }}
+
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" value="{{ request.user.username }} " class="form-control" placeholder="Write your username">
+                </div>
+                <div class="mb-3">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" name="email" id="email" value="{{ request.user.email }} " class="form-control" placeholder="Write your username">
+                </div>
+                   <div class="mb-3">
+                        <label for="first_name">Nombre del usuario</label>
+                        <input type="text" name="first_name" id="first_name" value="{{ request.user.first_name }} " class="form-control" placeholder="Write your first name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="last_name">Apellidos</label>
+                        <input type="text" name="last_name" id="last_name" value="{{ request.user.last_name }} " class="form-control" placeholder="Write your last name">
+                    </div>
+ 
+                <button class="btn btn-primary">Update</button>
+            </form>
+
+        </div>
+    </div>
+</main>
+    
+
+    {% endblock %}

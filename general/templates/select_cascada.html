@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Selección en Cascada</title>
+  <script>
+    // Datos de ejemplo: países y sus provincias
+    const datos = {
+      Colombia: ["Antioquia", "Cundinamarca", "Valle del Cauca"],
+      Argentina: ["Buenos Aires", "Córdoba", "Santa Fe"],
+      México: ["CDMX", "Jalisco", "Nuevo León"]
+    };
+
+    // Función para cargar las provincias según el país seleccionado
+    function cargarProvincias() {
+      const paisSeleccionado = document.getElementById("pais").value;
+      const provinciaSelect = document.getElementById("provincia");
+      provinciaSelect.innerHTML = ""; // Limpiar opciones anteriores
+
+      if (paisSeleccionado !== "") {
+        // Crear y añadir la opción por defecto
+        const opcionDefault = document.createElement("option");
+        opcionDefault.value = "";
+        opcionDefault.textContent = "Seleccione una provincia";
+        provinciaSelect.appendChild(opcionDefault);
+
+        // Añadir las provincias correspondientes al país seleccionado
+        datos[paisSeleccionado].forEach(provincia => {
+          const opcion = document.createElement("option");
+          opcion.value = provincia;
+          opcion.textContent = provincia;
+          provinciaSelect.appendChild(opcion);
+        });
+
+        // Habilitar el select de provincias
+        provinciaSelect.disabled = false;
+      } else {
+        // Deshabilitar el select de provincias si no hay país seleccionado
+        provinciaSelect.disabled = true;
+      }
+    }
+  </script>
+</head>
+<body>
+  <label for="pais">País:</label>
+  <select id="pais" onchange="cargarProvincias()">
+    <option value="">Seleccione un país</option>
+    <option value="Colombia">Colombia</option>
+    <option value="Argentina">Argentina</option>
+    <option value="México">México</option>
+  </select>
+
+  <br><br>
+
+  <label for="provincia">Provincia:</label>
+  <select id="provincia" disabled>
+    <option value="">Seleccione una provincia</option>
+  </select>
+</body>
+</html>

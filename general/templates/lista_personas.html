@@ -1,0 +1,73 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+<br>
+<main class="container">
+    <div class="d-flex justify-content-end">
+        <a href="{% url 'index_menu' %}" class="button btn btn-success"> <img src="../../media/biblioteca/iconos/regresar.png"> &nbsp; Cancelar</a> &nbsp;
+        <a href="{% url 'crear_persona' %}" class="button btn btn-primary"> <img src="../../media/biblioteca/iconos/actualizar.png"> &nbsp; Adicionar</a> &nbsp; 
+    </div>
+    <h1 class="text-center">Personas</h1>
+    <br>
+
+    <div class="d-flex justify-content-center">
+
+      <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">
+
+        <thead class="table-dark">
+          <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for persona in personas %}
+          <tr>
+            <td>{{ persona.identificacion }}</td>
+            <td>{{ persona.nombre }}</td>
+            <td>{{ persona.apellidos }}</td>
+            <td class="text-center">
+
+              <a href="{% url 'editar_persona' persona.identificacion %}"
+                 class="btn btn-sm btn-outline-primary"
+                 title="Editar">
+                ✏️
+              </a>
+
+            </td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>Identificación</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th class="text-center">Acciones</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+ 
+
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+{% endblock %}

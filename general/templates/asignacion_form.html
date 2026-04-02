@@ -1,0 +1,70 @@
+{% extends "base_generic.html" %}
+{% block title %}Asignación a Cargos{% endblock %}
+
+{% block content %}
+  <br>
+<div class="row justify-content-center">
+
+  <div class="col-lg-7">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          {{ form.instance.pk|yesno:"Editar Asignación a Cargos,Nueva Asignación a Cargo" }}
+        </h5>
+      </div>
+
+      <div class="card-body">
+
+        <form method="POST" novalidate>
+          {% csrf_token %}
+
+          <div class="row">
+
+            <div class="col-md-12 mb-3">
+              {{ form.cargo.label_tag }}
+              {{ form.cargo }}
+            </div>
+
+            <!-- NOMBRE -->
+            <div class="col-md-8 mb-3">
+              {{ form.funcionario.label_tag }}
+              {{ form.funcionario }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.fecha_cont.label_tag }}
+              {{ form.fecha_cont }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.fecha_retiro.label_tag }}
+              {{ form.fecha_retiro }}
+            </div>
+
+            <div class="col-md-12 mb-3">
+          <!-- BOTONES -->
+              <div class="d-flex justify-content-center gap-10 ">
+                <a href="{% url 'lista_asignaciones'  %}" class="btn btn-secondary">Cancelar</a>
+                &nbsp;&nbsp;&nbsp;&nbsp;<button type="submit" class="btn btn-success">Guardar</button>
+              </div>
+            </div>
+        </form>
+      </div>
+  </div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+$(document).ready(function () {
+    $('.select2').select2({
+        theme: 'bootstrap-5',
+        width: '100%',
+        placeholder: 'Seleccione una opción',
+        allowClear: true
+    });
+});
+</script>
+{% endblock %}

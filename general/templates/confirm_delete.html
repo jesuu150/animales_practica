@@ -1,0 +1,12 @@
+{% extends 'base_generic.html' %}
+{% block content %}
+<h4>¿Eliminar registro?</h4>
+
+<p>{{ objeto }}</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Sí, eliminar</button>
+  <a href="{% url 'listar' modelo %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

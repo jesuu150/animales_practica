@@ -1,0 +1,131 @@
+{% extends 'base_generic.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h4 class="fw-bold">
+        <i class="bi bi-speedometer2"></i> Panel de control
+    </h4>
+    <p class="text-muted mb-0">
+        Resumen general del sistema de gestión
+    </p>
+</div>
+
+<!-- 📊 INDICADORES -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-start border-primary border-4">
+            <div class="card-body">
+                <h6 class="text-muted">Personas</h6>
+                <h3 class="fw-bold">{{ personas }}</h3>
+                <i class="bi bi-people fs-1 text-primary opacity-25 float-end"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-start border-success border-4">
+            <div class="card-body">
+                <h6 class="text-muted">Cargos</h6>
+                <h3 class="fw-bold">{{ cargos }}</h3>
+                <i class="bi bi-briefcase fs-1 text-success opacity-25 float-end"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-start border-warning border-4">
+            <div class="card-body">
+                <h6 class="text-muted">Sedes</h6>
+                <h3 class="fw-bold">{{ sedes }}</h3>
+                <i class="bi bi-building fs-1 text-warning opacity-25 float-end"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-start border-danger border-4">
+            <div class="card-body">
+                <h6 class="text-muted">Espacios físicos</h6>
+                <h3 class="fw-bold">{{ espacios }}</h3>
+                <i class="bi bi-door-open fs-1 text-danger opacity-25 float-end"></i>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- 📈 GRÁFICOS (PREPARADOS) -->
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">
+                Distribución general
+            </div>
+            <div class="card-body">
+                <canvas id="chartGeneral" height="200"></canvas>
+                <p class="text-muted small mt-2 mb-0">
+                    Gráfico listo para integración con Chart.js
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-semibold">
+                Infraestructura
+            </div>
+            <div class="card-body">
+                <canvas id="chartInfraestructura" height="200"></canvas>
+                <p class="text-muted small mt-2 mb-0">
+                    Puedes mostrar sedes, zonas, bloques o espacios
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Gráfico general (ejemplo)
+    new Chart(document.getElementById('chartGeneral'), {
+        type: 'bar',
+        data: {
+            labels: ['Personas', 'Cargos', 'Sedes', 'Espacios'],
+            datasets: [{
+                label: 'Totales',
+                data: [{{ personas }}, {{ cargos }}, {{ sedes }}, {{ espacios }}],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // Gráfico infraestructura (placeholder)
+    new Chart(document.getElementById('chartInfraestructura'), {
+        type: 'pie',
+        data: {
+            labels: ['Sedes', 'Espacios'],
+            datasets: [{
+                data: [{{ sedes }}, {{ espacios }}]
+            }]
+        }
+    });
+</script>
+{% endblock %}

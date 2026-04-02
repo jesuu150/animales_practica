@@ -1,0 +1,144 @@
+{% extends "base_generic.html" %}
+{% block title %}Bloques{% endblock %}
+
+{% block content %}
+<br>
+  <div class="row justify-content-center">
+    <div class="row justify-content-center"  style="width:80%">
+    
+      <div class="col-md-6">
+        <h4 class="fw-bold">📁 Bloques</h4>
+        <p class="text-muted mb-0">
+          Gestión de Bloques
+        </p>
+      </div>
+
+      <div class="col-md-6 text-end">
+
+        <a href="{% url 'crear_bloque' %}" class="btn btn-success">
+          ➕ Nuevo Bloque
+        </a>
+            <a href="{% url 'index_menu' %}" class="btn btn-secondary">
+          ➕ Salir
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+<br>
+  <div class="row justify-content-center">
+    <div class="card shadow-sm justify-content-center" style="width:80%">
+      <div class="card-body" >
+
+        <div class="d-flex justify-content-center">
+          
+          <table id="datostabla" class="table table-striped table-bordered=1" style="width:100%">                    
+                    <thead>
+
+                        <tr>
+                            <th>Sede</th>
+                            <th>Zona</th>
+                            <th>Bloque</th>
+                            <th>Longitud</th>
+                            <th>Latitud</th>
+                            <th>Altitud</th>
+                            <th>Área</th>
+                            <th>Perímetro</th>
+                            <th>Coordenadas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for bloque in bloques %}
+                            <tr>
+                                <td>{{bloque.zona.sede}}</td>
+                                <td>{{bloque.zona.nombre}}</td>
+                                <td>{{bloque.nombre}}</td>
+
+                                {% if bloque.longitud %}
+                                    <td>{{bloque.longitud}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if bloque.latitud %}
+                                    <td>{{bloque.latitud}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if bloque.altitud %}
+                                    <td>{{bloque.altitud}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+
+                                {% if bloque.area %}
+                                    <td>{{bloque.area}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                
+                                {% if bloque.perimetro %}
+                                    <td>{{bloque.perimetro}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                {% if bloque.coordenadas %}
+                                    <td>{{bloque.coordenadas}}</td>
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                <td class="text-center">
+                                    <a href="{% url 'editar_bloque' bloque.bloque_id %}"
+                                        title="Editar Bloque">
+                                        ✏️
+                                    </a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="text-center text-muted">
+                            No hay bloques registradas
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Sede</th>
+                            <th>Zona</th>
+                            <th>Bloque</th>
+                            <th>Longitud</th>
+                            <th>Latitud</th>
+                            <th>Altitud</th>
+                            <th>Área</th>
+                            <th>Perímetro</th>
+                            <th>Coordenadas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </tfoot>
+        </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block js %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+    <script src="../../media/biblioteca/js/tablas.js"></script>
+{% endblock %}

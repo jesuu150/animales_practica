@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!--<title>Biblioteca UNISARC</title>-->
+    <!--<link rel="icon" type="image/x-icon" href="./images/logo_unisarc.png"/>
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">-->
+    <link rel="icon"  href="../../media/admin-interface/favicon/logoB.png"/>
+    <link rel="stylesheet" href="../../media/biblioteca/css/normalize.css">
+    <link rel="stylesheet" href="../../media/biblioteca/css/estilos.css">
+
+    <meta name="theme-color" content="#2091F9">
+
+    <meta name="title" content="Gestión de información documental y servicio bibliográfico">
+    <meta name="description"
+    content="Servivicio bibliotecario de UNISARC">
+
+
+    <!--
+        <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexcgdesign.github.io">
+    <meta property="og:title" content="Aprende CSS desde cero">
+    <meta property="og:description"
+        content="Hola, soy una descripción que verás cuando busques algo de mi temática en Google.">
+    <meta property="og:image" content="https://alexcgdesign.github.io/images/css.jpg">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.jordanalex.com/">
+    <meta property="twitter:title" content="Aprende CSS desde cero">
+    <meta property="twitter:description"
+        content="Hola, soy una descripción que verás cuando busques algo de mi temática en Google.">
+    <meta property="twitter:image" content="https://alexcgdesign.github.io/images/css.jpg">
+    -->
+    {% if titulo_ppal%}
+      <title>{{ titulo_ppal }}</title>
+    {% else %}
+      <title>Ingreso Intranet UNISARC</title>
+    {% endif %}
+
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <h2 class="nav__title"><strong>&nbsp;&nbsp;&nbsp;&nbsp;Intranet UNISARC</strong></h2>
+            </div>
+
+            <ul class="nav__link nav__link--menu">
+                <li class="nav__items">
+                    <a href="https://login.microsoftonline.com/" target="_blank" rel="noopener noreferrer" class="nav__links"><img src="../../media/biblioteca/iconos/office.png">&nbsp; Office 365</a>
+                </li>
+                <li class="nav__items">
+                    <a href="https://www.gmail.com/" target="_blank" rel="noopener noreferrer" class="nav__links"><img src="../../media/biblioteca/iconos/correo.png">&nbsp; Correo Institucional</a>
+                </li>
+
+                <li class="nav__items">
+                    <a href="{% url 'register' %}" class="nav__links"><img src="../../media/biblioteca/iconos/register.png">&nbsp; Registrarse</a>
+                </li>
+                <li class="nav__items">
+                    <a href="{% url 'login' %}" class="nav__links"><img src="../../media/biblioteca/iconos/login.png">&nbsp; Iniciar sesión</a>
+                </li>
+                <li class="nav__items">
+                    <a href="#" class="nav__links"><img src="../../media/biblioteca/iconos/home.png">&nbsp; Inicio</a>
+                </li>
+
+
+                <img src="../../media//biblioteca/images/close.svg" class="nav__close">
+            </ul>
+
+            <div class="nav__menu">
+                <img src="../../media//biblioteca/images/menu.svg" class="nav__img">
+            </div>
+        </nav>
+
+        <section class="hero__container container">
+            <h1 class="hero__title">Sistema de Administración de la Información Institucional</h1>
+            <p class="hero__paragraph">Gestión Digital y Desarrollo Tecnológico</p>
+            <a href="{% url 'login' %}" class="cta">Iniciar Sesión</a>
+        </section>
+    </header>
+
+    <main>
+        <section class="container about">
+            <h2 class="subtitle">Enlaces Institucionales</h2>
+            <p class="about__paragraph">Todo lo necesario para que los docentes y funcionarios puedan realizar las actiivdades de administración de información</p>
+        </section>
+                   
+            <div class="container_card">
+                <div class="row">
+                    <div class="column">
+                        <div class="card" style="width: 18rem;">
+                            <img src="../../media//biblioteca/images/logo_unisarc.png" width="150" height="150" align="center" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <br>
+                                <a href="http://unisarc.edu.co" target="_blank" rel="noopener noreferrer"><h3 >Página Web</h3></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card" style="width: 18rem;">
+                            <img src="../../media//biblioteca/images/registro.png" width="150" height="150" align="center" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <br>
+                                <a href="http://registro.unisarc.edu.co" target="_blank" rel="noopener noreferrer"><h3 ">Registro Académico</h3></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card" style="width: 18rem;">
+                            <img src="../../media//biblioteca/images/aplicativos.jpg" width="150" height="150" align="center" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <br>
+                                <a href="http://tools.unisarc.edu.co" target="_blank" rel="noopener noreferrer"><h3 >Aplicativos Generales</h3></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="card" style="width: 18rem;">
+                            <img src="../../media//biblioteca/images/biblio_panel.jpg" width="150" height="150" align="center" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <br>
+                                <a href="http://192.168.10.159" target="_blank" rel="noopener noreferrer"><h3 >Biblioteca</h3></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </main>
+
+    <footer class="footer">
+        <section class="footer__container container">
+            <div class="nav__logo">
+                <h2 class="nav__title"><strong>Intranet UNISARC</strong></h2>
+            </div>
+
+            <ul class="nav__link nav__link--menu">
+                <li class="nav__items">
+                    <a href="https://login.microsoftonline.com/" target="_blank" rel="noopener noreferrer" class="nav__links" ><img src="../../media/biblioteca/iconos/office.png">&nbsp; Office 365</a>
+                </li>
+                <li class="nav__items">
+                    <a href="https://www.gmail.com/" target="_blank" rel="noopener noreferrer" class="nav__links"><img src="../../media/biblioteca/iconos/correo.png">&nbsp; Correo Institucional</a>
+                </li>
+
+                <li class="nav__items">
+                    <a href="{% url 'register' %}" class="nav__links"><img src="../../media/biblioteca/iconos/register.png">&nbsp; Registrarse</a>
+                </li>
+                <li class="nav__items">
+                    <a href="{% url 'login' %}" class="nav__links"><img src="../../media/biblioteca/iconos/login.png">&nbsp; Iniciar sesión</a>
+                </li>
+                <li class="nav__items">
+                    <a href="#" class="nav__links"><img src="../../media/biblioteca/iconos/home.png">&nbsp; Inicio</a>
+                </li>
+
+
+                <img src="../../media//biblioteca/images/close.svg" class="nav__close">
+            </ul>
+
+            <div class="nav__menu">
+                <img src="../../media//biblioteca/images/menu.svg" class="nav__img">
+            </div>
+        </nav>
+        </section>
+
+        <section class="footer__copy container">
+            <div class="footer__social">
+                <a href="#" class="footer__icons"><img src="../../media//biblioteca/images/facebook.svg" class="footer__img"></a>
+                <a href="#" class="footer__icons"><img src="../../media//biblioteca/images/twitter.svg" class="footer__img"></a>
+                <a href="#" class="footer__icons"><img src="../../media//biblioteca/images/youtube.svg" class="footer__img"></a>
+            </div>
+
+            <h3 class="footer__copyright">Derechos reservados &copy; Serafin Betancurt Gallego</h3>
+        </section>
+    </footer>
+
+    <script src="../../media/biblioteca/js/slider.js"></script>
+    <script src="../../media//biblioteca/js/questions.js"></script>
+    <script src="../../media//biblioteca/js/menu.js"></script>
+</body>
+
+</html>

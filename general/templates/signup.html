@@ -1,0 +1,36 @@
+{% extends 'base_generic.html' %}
+
+{% block content %}
+
+<main class="container">
+    <div class="row" >
+        <div class="col-md-4 offset-md-4 mt-5">
+            <h1 class="text-center">Signup</h1>
+            {{ error }}            
+            <form method="POST"  class="card card-body">
+
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" class="form-control" placeholder="Write your username">
+                </div>
+                <div class="mb-3">
+                    <label for="username">Password</label>
+                    <input type="password" name="password1" id="password1" class="form-control" placeholder="Write your Password">
+                </div>
+                <div class="mb-3">
+                    <label for="username">Confirm password</label>
+                    <input type="password" name="password2" id="password2" class="form-control" placeholder="Confirm your password">
+                </div>
+
+                <a href="{% url 'index' %}" class="button btn btn-primary">Cancelar</a>
+                <button class="btn btn-primary">Enviar</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+{% endblock %}
+
+</body>
+</html>

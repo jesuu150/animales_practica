@@ -1,0 +1,86 @@
+{% extends "base_generic.html" %}
+{% block title %}Cambio de Contraseña{% endblock %}
+
+{% block content %}
+    <br>
+
+<div class="row justify-content-center">
+
+  <div class="col-lg-3">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Cambiar Contraseña</h5>
+      </div>
+
+      <div class="card-body">
+        <form id="passwordChangeForm" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="old_password">Contraseña Actual</label>
+                <input type="password" name="old_password" id="old_password" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="new_password1">Nueva Contraseña</label>
+                <input type="password" name="new_password1" id="new_password1" min="12" class="form-control" required>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="togglePasswordVisibility('new_password1')">Mostrar/Ocultar</button>
+                <small class="form-text text-muted">Debe tener al menos 12 caracteres, un número, una mayúscula, una minúscula y un carácter especial.</small>
+            </div>
+            <div class="form-group">
+                <label for="new_password2">Confirmar Nueva Contraseña</label>
+                <input type="password" name="new_password2" id="new_password2" min="12"  class="form-control" required>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="togglePasswordVisibility('new_password2')">Mostrar/Ocultar</button>
+            </div>
+            <div class="col-md-12 mb-3">
+              <!-- BOTONES -->
+              <div class="d-flex justify-content-end gap-2">
+                <a href="{% url 'index_menu' %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Confirmar Cambio</button>
+              </div>
+            </div>
+        </form>
+        {% if messages %}
+            <div class="alert alert-info mt-3">
+                <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    
+        </div>
+        </div>
+        </div>
+        </div>
+
+
+    <script>
+        document.getElementById('passwordChangeForm').addEventListener('submit', function(event) {
+            const newPassword = document.getElementById('new_password1').value;
+            const confirmPassword = document.getElementById('new_password2').value;
+
+            // Validación de la nueva contraseña
+            const passwordValidation = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{12,}$/;
+
+            if (!passwordValidation.test(newPassword)) {
+                alert('La nueva contraseña debe tener al menos 12 caracteres, incluir un número, una mayúscula, una minúscula y un carácter especial.');
+                event.preventDefault();
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('Las contraseñas no coinciden.');
+                event.preventDefault();
+                return;
+            }
+        });
+
+        function togglePasswordVisibility(passwordFieldId) {
+            const passwordField = document.getElementById(passwordFieldId);
+            const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordField.setAttribute('type', type);
+        }
+    </script>
+
+{% endblock %}
