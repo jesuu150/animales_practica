@@ -79,7 +79,7 @@ class Potrero(models.Model):
     def __str__(self):
         return self.nombre
     
-    
+
     
     # ─────────────────────────────
 # 4. ANIMAL
@@ -217,3 +217,112 @@ class Animal(models.Model):
     def ultimo_peso(self):
         registro = self.pesos.order_by('-fecha').first()
         return registro.peso_kg if registro else None
+    
+    # ─────────────────────────────
+# 5. REGISTRO DE PESO
+# ─────────────────────────────
+class RegistroPeso(models.Model):
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='pesos',
+        verbose_name='Animal'
+    )
+    fecha = models.DateField(
+        verbose_name='Fecha de pesaje'
+    )
+    peso_kg = models.DecimalField(
+        max_digits=7,
+        decimal_places=2,
+        verbose_name='Peso (kg)'
+    )
+    condicion_corporal = models.IntegerField(
+        blank=True,
+        null=True,
+        verbose_name='Condición corporal (1-5)',
+        help_text='1 = muy flaco, 5 = muy gordo'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha',)
+        verbose_name = 'Registro de peso'
+        verbose_name_plural = 'Registros de peso'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.peso_kg} kg | {self.fecha}'
+
+    @property
+    def ganancia_desde_anterior(self):
+        anterior = RegistroPeso.objects.filter(
+            animal=self.animal,
+            fecha__lt=self.fecha
+        ).order_by('-fecha').first()
+        if anterior:
+            return round(float(self.peso_kg) - float(anterior.peso_kg), 2)
+        return None
+
+
+# ─────────────────────────────
+# 6. REGISTRO DE ALIMENTACIÓN
+# ─────────────────────────────
+class RegistroAlimentacion(models.Model):
+
+    FRECUENCIAS = [
+        ('1', 'Una vez al día'),
+        ('2', 'Dos veces al día'),
+        ('3', 'Tres veces al día'),
+        ('L', 'Libre acceso'),
+    ]
+
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='alimentaciones',
+        verbose_name='Animal'
+    )
+    fecha = models.DateField(
+        verbose_name='Fecha'
+    )
+    alimento = models.CharField(
+        max_length=120,
+        verbose_name='Alimento suministrado'
+    )
+    cantidad_kg = models.DecimalField(
+        max_digits=8,
+        decimal_places=2,
+        verbose_name='Cantidad (kg)'
+    )
+    frecuencia = models.CharField(
+        max_length=2,
+        choices=FRECUENCIAS,
+        default='2',
+        verbose_name='Frecuencia'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha',)
+        verbose_name = 'Registro de alimentación'
+        verbose_name_plural = 'Registros de alimentación'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.alimento} | {self.fecha}'
