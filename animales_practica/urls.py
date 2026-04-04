@@ -38,6 +38,8 @@ urlpatterns = [
 
 #    path('pdf_html/', views.myviewPersonas, name="pdfviewPersonas"),
     path('',include('general.urls')),
+    path('ganaderia/', include('bov_equi.urls')),
+    
     #path('',include('td_dt.urls')),
     #path('',include('gestion_documental.urls')),
     #path('',include('bienestar.urls')),
