@@ -77212,3 +77212,30 @@ Traceback (most recent call last):
 django.urls.exceptions.NoReverseMatch: Reverse for 'solicitud_tec' not found. 'solicitud_tec' is not a valid view function or pattern name.
 WARNING 2026-03-23 17:08:54,719  Forbidden (CSRF token from POST incorrect.): /admin/login/
 WARNING 2026-03-23 17:10:20,376  Forbidden (CSRF token from POST incorrect.): /login/
+INFO 2026-04-04 14:03:41,844  Watching for file changes with StatReloader
+WARNING 2026-04-04 14:03:46,075  Not Found: /media/biblioteca/css/estilos.css
+WARNING 2026-04-04 14:03:46,093  Not Found: /media/biblioteca/iconos/office.png
+WARNING 2026-04-04 14:03:46,091  Not Found: /media/biblioteca/iconos/correo.png
+WARNING 2026-04-04 14:03:46,105  Not Found: /media/biblioteca/iconos/login.png
+WARNING 2026-04-04 14:03:46,114  Not Found: /media/biblioteca/css/normalize.css
+WARNING 2026-04-04 14:03:46,125  Not Found: /media/biblioteca/iconos/register.png
+WARNING 2026-04-04 14:03:46,141  Not Found: /media/biblioteca/js/slider.js
+WARNING 2026-04-04 14:03:46,156  Not Found: /media/biblioteca/iconos/home.png
+WARNING 2026-04-04 14:03:46,178  Not Found: /media//biblioteca/images/close.svg
+WARNING 2026-04-04 14:03:46,194  Not Found: /media//biblioteca/images/logo_unisarc.png
+WARNING 2026-04-04 14:03:46,179  Not Found: /media//biblioteca/js/menu.js
+WARNING 2026-04-04 14:03:46,198  Not Found: /media//biblioteca/js/questions.js
+WARNING 2026-04-04 14:03:46,209  Not Found: /media//biblioteca/images/menu.svg
+WARNING 2026-04-04 14:03:46,220  Not Found: /media//biblioteca/images/registro.png
+WARNING 2026-04-04 14:03:46,232  Not Found: /media//biblioteca/images/aplicativos.jpg
+WARNING 2026-04-04 14:03:46,251  Not Found: /media//biblioteca/images/biblio_panel.jpg
+WARNING 2026-04-04 14:03:46,263  Not Found: /media//biblioteca/images/facebook.svg
+WARNING 2026-04-04 14:03:46,274  Not Found: /media//biblioteca/images/twitter.svg
+WARNING 2026-04-04 14:03:46,287  Not Found: /media//biblioteca/images/youtube.svg
+WARNING 2026-04-04 14:03:47,916  Not Found: /media/admin-interface/favicon/logoB.png
+WARNING 2026-04-04 14:04:02,813  Not Found: /favicon.ico
+INFO 2026-04-04 14:06:49,392  C:\aplicativo\granja\animales_practica\bov_equi\admin.py changed, reloading.
+INFO 2026-04-04 14:06:50,473  Watching for file changes with StatReloader
+WARNING 2026-04-04 14:25:18,277  Not Found: /ganaderia/
+INFO 2026-04-04 14:25:27,098  C:\aplicativo\granja\animales_practica\bov_equi\urls.py changed, reloading.
+INFO 2026-04-04 14:25:28,241  Watching for file changes with StatReloader

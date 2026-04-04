@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block titulo %}Ganadería{% endblock %} — UNISARC
+    </title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #1a3a2a;
+            width: 230px;
+            min-width: 230px;
+        }
+
+        .nav-link {
+            color: #b8d4c8;
+            border-radius: 6px;
+            margin: 2px 8px;
+        }
+
+        .nav-link:hover {
+            background: #2d5a3d;
+            color: #fff;
+        }
+
+        .nav-seccion {
+            color: #6dbd8e;
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 16px 4px;
+        }
+
+        .sidebar-brand {
+            background: #0f2518;
+            padding: 16px;
+        }
+
+        .contenido {
+            padding: 24px;
+            flex-grow: 1;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar d-flex flex-column">
+
+            <div class="sidebar-brand">
+                <span class="text-white fw-bold fs-5">🐄 Ganadería</span>
+            </div>
+
+            <div class="flex-grow-1 py-2">
+
+                <div class="nav-seccion">General</div>
+                <a href="{% url 'bov_equi:dashboard' %}" class="nav-link">
+                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                </a>
+                <a href="{% url 'bov_equi:lista_animales' %}" class="nav-link">
+                    <i class="bi bi-hdd-stack me-2"></i> Animales
+                </a>
+                <a href="{% url 'bov_equi:crear_animal' %}" class="nav-link">
+                    <i class="bi bi-plus-circle me-2"></i> Nuevo animal
+                </a>
+
+            </div>
+
+            <!-- Usuario y salir -->
+            <div class="p-3 border-top border-secondary">
+                <small class="text-muted d-block">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </small>
+                <a href="{% url 'logout' %}" class="nav-link text-danger mt-1 px-0">
+                    <i class="bi bi-box-arrow-left me-1"></i> Salir
+                </a>
+            </div>
+
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="contenido">
+
+            <!-- Encabezado de página -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">
+                    {% block encabezado %}{% endblock %}
+                </h5>
+                {% block acciones %}{% endblock %}
+            </div>
+
+            <!-- Mensajes -->
+            {% if messages %}
+            {% for m in messages %}
+            <div class="alert alert-{{ m.tags }} alert-dismissible fade show">
+                {{ m }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <!-- Contenido de cada página -->
+            {% block content %}{% endblock %}
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
