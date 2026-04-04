@@ -326,3 +326,180 @@ class RegistroAlimentacion(models.Model):
 
     def __str__(self):
         return f'{self.animal.codigo} | {self.alimento} | {self.fecha}'
+    
+
+    # ─────────────────────────────
+# 7. VACUNA (catálogo)
+# ─────────────────────────────
+class Vacuna(models.Model):
+    nombre = models.CharField(
+        max_length=120,
+        verbose_name='Vacuna'
+    )
+    enfermedad_previene = models.CharField(
+        max_length=120,
+        blank=True,
+        null=True,
+        verbose_name='Enfermedad que previene'
+    )
+    dosis_ml = models.DecimalField(
+        max_digits=6,
+        decimal_places=2,
+        blank=True,
+        null=True,
+        verbose_name='Dosis recomendada (ml)'
+    )
+    intervalo_dias = models.IntegerField(
+        blank=True,
+        null=True,
+        verbose_name='Días entre dosis'
+    )
+    laboratorio = models.CharField(
+        max_length=80,
+        blank=True,
+        null=True,
+        verbose_name='Laboratorio'
+    )
+
+    class Meta:
+        ordering = ('nombre',)
+        verbose_name = 'Vacuna'
+        verbose_name_plural = 'Vacunas'
+
+    def __str__(self):
+        return self.nombre
+
+
+# ─────────────────────────────
+# 8. APLICACIÓN DE VACUNA
+# ─────────────────────────────
+class AplicacionVacuna(models.Model):
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='vacunaciones',
+        verbose_name='Animal'
+    )
+    vacuna = models.ForeignKey(
+        Vacuna,
+        on_delete=models.PROTECT,
+        verbose_name='Vacuna aplicada'
+    )
+    fecha_aplicacion = models.DateField(
+        verbose_name='Fecha de aplicación'
+    )
+    fecha_proxima = models.DateField(
+        blank=True,
+        null=True,
+        verbose_name='Próxima aplicación'
+    )
+    dosis_ml = models.DecimalField(
+        max_digits=6,
+        decimal_places=2,
+        blank=True,
+        null=True,
+        verbose_name='Dosis aplicada (ml)'
+    )
+    veterinario = models.CharField(
+        max_length=120,
+        blank=True,
+        null=True,
+        verbose_name='Veterinario / Aplicador'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha_aplicacion',)
+        verbose_name = 'Aplicación de vacuna'
+        verbose_name_plural = 'Aplicaciones de vacuna'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.vacuna} | {self.fecha_aplicacion}'
+
+
+# ─────────────────────────────
+# 9. HISTORIA CLÍNICA
+# ─────────────────────────────
+class HistoriaClinica(models.Model):
+
+    ESTADOS = [
+        ('ACTIVO',   'En tratamiento'),
+        ('RESUELTO', 'Resuelto'),
+        ('CRONICO',  'Crónico'),
+    ]
+
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='historia_clinica',
+        verbose_name='Animal'
+    )
+    diagnostico = models.CharField(
+        max_length=200,
+        verbose_name='Diagnóstico / Enfermedad'
+    )
+    fecha_inicio = models.DateField(
+        verbose_name='Fecha de inicio'
+    )
+    fecha_fin = models.DateField(
+        blank=True,
+        null=True,
+        verbose_name='Fecha de resolución'
+    )
+    estado_clinico = models.CharField(
+        max_length=10,
+        choices=ESTADOS,
+        default='ACTIVO',
+        verbose_name='Estado'
+    )
+    tratamiento = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name='Tratamiento aplicado'
+    )
+    medicamento = models.CharField(
+        max_length=120,
+        blank=True,
+        null=True,
+        verbose_name='Medicamento'
+    )
+    costo = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        blank=True,
+        null=True,
+        verbose_name='Costo ($)'
+    )
+    veterinario = models.CharField(
+        max_length=120,
+        blank=True,
+        null=True,
+        verbose_name='Veterinario'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha_inicio',)
+        verbose_name = 'Historia clínica'
+        verbose_name_plural = 'Historia clínica'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.diagnostico} | {self.fecha_inicio}'
