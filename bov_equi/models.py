@@ -78,3 +78,142 @@ class Potrero(models.Model):
 
     def __str__(self):
         return self.nombre
+    
+    
+    
+    # ─────────────────────────────
+# 4. ANIMAL
+# ─────────────────────────────
+class Animal(models.Model):
+
+    SEXO = [
+        ('M', 'Macho'),
+        ('H', 'Hembra'),
+    ]
+
+    ESTADOS = [
+        ('ACTIVO',   'Activo'),
+        ('VENDIDO',  'Vendido'),
+        ('MUERTO',   'Muerto'),
+        ('DESCARTE', 'Descarte'),
+    ]
+
+    # Identificación
+    codigo = models.CharField(
+        max_length=30,
+        unique=True,
+        verbose_name='Código / Arete',
+        help_text='Número único del animal (arete, chip, etc.)'
+    )
+    nombre = models.CharField(
+        max_length=80,
+        blank=True,
+        null=True,
+        verbose_name='Nombre del animal'
+    )
+    especie = models.ForeignKey(
+        Especie,
+        on_delete=models.PROTECT,
+        verbose_name='Especie'
+    )
+    raza = models.ForeignKey(
+        Raza,
+        on_delete=models.PROTECT,
+        verbose_name='Raza'
+    )
+    sexo = models.CharField(
+        max_length=1,
+        choices=SEXO,
+        verbose_name='Sexo'
+    )
+    fecha_nacimiento = models.DateField(
+        verbose_name='Fecha de nacimiento'
+    )
+    fecha_ingreso = models.DateField(
+        verbose_name='Fecha de ingreso'
+    )
+
+    # Ubicación
+    potrero_actual = models.ForeignKey(
+        Potrero,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        verbose_name='Potrero actual'
+    )
+
+    # Filiación
+    madre = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name='crias_madre',
+        verbose_name='Madre'
+    )
+    padre = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name='crias_padre',
+        verbose_name='Padre'
+    )
+
+    # Estado
+    estado = models.CharField(
+        max_length=10,
+        choices=ESTADOS,
+        default='ACTIVO',
+        verbose_name='Estado'
+    )
+
+    # Imagen
+    imagen = models.ImageField(
+        upload_to='bov_equi/fotos/',
+        blank=True,
+        null=True,
+        verbose_name='Foto del animal'
+    )
+
+    # Observaciones
+    observaciones = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name='Observaciones'
+    )
+
+    # Auditoría
+    fecha_registro = models.DateTimeField(
+        auto_now_add=True
+    )
+    fecha_modificacion = models.DateTimeField(
+        auto_now=True
+    )
+    usuario_registro = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        verbose_name='Registrado por'
+    )
+
+    class Meta:
+        ordering = ('especie', 'codigo')
+        verbose_name = 'Animal'
+        verbose_name_plural = 'Animales'
+
+    def __str__(self):
+        return f'{self.codigo} - {self.nombre or "Sin nombre"} ({self.especie})'
+
+    @property
+    def edad_meses(self):
+        from datetime import date
+        hoy = date.today()
+        delta = hoy - self.fecha_nacimiento
+        return int(delta.days / 30.44)
+
+    @property
+    def ultimo_peso(self):
+        registro = self.pesos.order_by('-fecha').first()
+        return registro.peso_kg if registro else None
