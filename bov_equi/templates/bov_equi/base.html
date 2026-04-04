@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Ganadería{% endblock %} — UNISARC</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="{% static 'bov_equi/css/estilos.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="material-icons" style="color:#A5D6A7;">grass</span>
+            <span>Ganadería</span>
+        </div>
+
+        <nav>
+            <p class="sidebar-seccion">General</p>
+
+            <a href="{% url 'bov_equi:dashboard' %}" class="sidebar-link">
+                <span class="material-icons icono">dashboard</span>
+                <span>Dashboard</span>
+            </a>
+
+            <p class="sidebar-seccion">Animales</p>
+
+            <a href="{% url 'bov_equi:lista_animales' %}" class="sidebar-link">
+                <span class="material-icons icono">pets</span>
+                <span>Lista de animales</span>
+            </a>
+
+            <a href="{% url 'bov_equi:crear_animal' %}" class="sidebar-link">
+                <span class="material-icons icono">add_circle</span>
+                <span>Nuevo animal</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="sidebar-usuario">
+                <span class="material-icons" style="font-size:14px; vertical-align:middle;">person</span>
+                {{ request.user.get_full_name|default:request.user.username }}
+            </span>
+            <a href="{% url 'logout' %}" class="sidebar-salir">
+                <span class="material-icons" style="font-size:18px;">logout</span>
+                <span>Cerrar sesión</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ══════════ CONTENIDO ══════════ -->
+    <main class="contenido">
+
+        <!-- Encabezado de página -->
+        <div class="pagina-encabezado">
+            <h1 class="pagina-titulo">
+                {% block encabezado %}{% endblock %}
+            </h1>
+            <div>
+                {% block acciones %}{% endblock %}
+            </div>
+        </div>
+
+        <!-- Mensajes Django -->
+        {% if messages %}
+        <div class="mensajes">
+            {% for m in messages %}
+            <div class="alerta alerta-{{ m.tags }}">
+                {% if m.tags == 'success' %}
+                <span class="material-icons" style="font-size:18px;">check_circle</span>
+                {% elif m.tags == 'error' %}
+                <span class="material-icons" style="font-size:18px;">error</span>
+                {% else %}
+                <span class="material-icons" style="font-size:18px;">info</span>
+                {% endif %}
+                {{ m }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Contenido de cada página -->
+        {% block content %}{% endblock %}
+
+    </main>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

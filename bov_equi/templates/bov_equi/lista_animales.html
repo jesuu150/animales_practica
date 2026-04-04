@@ -1,0 +1,139 @@
+{% extends 'bov_equi/base.html' %}
+
+{% block titulo %}Animales{% endblock %}
+
+{% block encabezado %}
+<span class="material-icons">pets</span>
+Lista de Animales
+{% endblock %}
+
+{% block acciones %}
+<a href="{% url 'bov_equi:crear_animal' %}" class="btn btn-primario">
+    <span class="material-icons" style="font-size:18px;">add_circle</span>
+    Nuevo animal
+</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- FILTROS DE BÚSQUEDA -->
+<div class="card" style="margin-bottom: 20px;">
+    <div class="card-body">
+        <form method="GET" style="display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end;">
+
+            <div class="form-grupo" style="flex:2; min-width:200px; margin-bottom:0;">
+                <label class="form-label">Buscar</label>
+                <input type="text" name="buscar" value="{{ buscar }}" placeholder="Código o nombre..."
+                    class="form-control">
+            </div>
+
+            <div class="form-grupo" style="flex:1; min-width:150px; margin-bottom:0;">
+                <label class="form-label">Especie</label>
+                <select name="especie" class="form-control">
+                    <option value="">Todas</option>
+                    {% for e in especies %}
+                    <option value="{{ e.id }}">{{ e.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-grupo" style="flex:1; min-width:150px; margin-bottom:0;">
+                <label class="form-label">Estado</label>
+                <select name="estado" class="form-control">
+                    <option value="">Todos</option>
+                    {% for valor, etiqueta in estados %}
+                    <option value="{{ valor }}" {% if estado == valor %}selected{% endif %}>
+                        {{ etiqueta }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primario">
+                    <span class="material-icons" style="font-size:18px;">search</span>
+                    Buscar
+                </button>
+                <a href="{% url 'bov_equi:lista_animales' %}" class="btn btn-secundario">
+                    <span class="material-icons" style="font-size:18px;">clear</span>
+                    Limpiar
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- TABLA DE ANIMALES -->
+<div class="tabla-contenedor">
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Sexo</th>
+                <th>Edad</th>
+                <th>Potrero</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for animal in animales %}
+            <tr>
+                <td><strong>{{ animal.codigo }}</strong></td>
+                <td>{{ animal.nombre|default:"—" }}</td>
+                <td>{{ animal.especie }}</td>
+                <td>{{ animal.raza }}</td>
+                <td>
+                    {% if animal.sexo == 'M' %}
+                    <span class="badge badge-macho">Macho</span>
+                    {% else %}
+                    <span class="badge badge-hembra">Hembra</span>
+                    {% endif %}
+                </td>
+                <td>{{ animal.edad_meses }} meses</td>
+                <td>{{ animal.potrero_actual|default:"—" }}</td>
+                <td>
+                    {% if animal.estado == 'ACTIVO' %}
+                    <span class="badge badge-activo">Activo</span>
+                    {% elif animal.estado == 'VENDIDO' %}
+                    <span class="badge badge-vendido">Vendido</span>
+                    {% elif animal.estado == 'MUERTO' %}
+                    <span class="badge badge-muerto">Muerto</span>
+                    {% else %}
+                    <span class="badge badge-descarte">Descarte</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display:flex; gap:6px;">
+                        <a href="{% url 'bov_equi:detalle_animal' animal.pk %}" class="btn btn-secundario btn-sm"
+                            title="Ver detalle">
+                            <span class="material-icons" style="font-size:16px;">visibility</span>
+                        </a>
+                        <a href="{% url 'bov_equi:editar_animal' animal.pk %}" class="btn btn-sm" style="background:#FFF8E1; color:#E65100;
+                          border:1.5px solid #FFB300;" title="Editar">
+                            <span class="material-icons" style="font-size:16px;">edit</span>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align:center; padding:40px;
+                       color:var(--color-texto-suave);">
+                    <span class="material-icons" style="font-size:48px; display:block;
+                           margin-bottom:8px; opacity:0.3;">
+                        pets
+                    </span>
+                    No hay animales registrados aún.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

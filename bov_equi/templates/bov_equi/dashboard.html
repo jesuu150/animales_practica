@@ -1,0 +1,95 @@
+{% extends 'bov_equi/base.html' %}
+
+{% block titulo %}Dashboard{% endblock %}
+
+{% block encabezado %}
+<span class="material-icons">dashboard</span>
+Panel de control
+{% endblock %}
+
+{% block acciones %}
+<a href="{% url 'bov_equi:crear_animal' %}" class="btn btn-primario">
+    <span class="material-icons" style="font-size:18px;">add_circle</span>
+    Nuevo animal
+</a>
+{% endblock %}
+
+{% block content %}
+
+<!-- TARJETAS KPI -->
+<div class="grid-3" style="margin-bottom: 24px;">
+
+    <div class="card-kpi">
+        <p class="kpi-label">Total animales activos</p>
+        <p class="kpi-valor">{{ total_animales }}</p>
+    </div>
+
+    <div class="card-kpi" style="border-left-color: #1565C0;">
+        <p class="kpi-label">Bovinos</p>
+        <p class="kpi-valor">{{ total_bovinos }} 🐄</p>
+    </div>
+
+    <div class="card-kpi" style="border-left-color: #E65100;">
+        <p class="kpi-label">Equinos</p>
+        <p class="kpi-valor">{{ total_equinos }} 🐴</p>
+    </div>
+
+</div>
+
+<!-- ACCESOS RÁPIDOS -->
+<div class="grid-3">
+
+    <div class="card">
+        <div class="card-body" style="text-align:center; padding: 32px 20px;">
+            <span class="material-icons" style="font-size:48px; color:var(--color-primario-claro);
+                     display:block; margin-bottom:12px;">
+                pets
+            </span>
+            <h6 style="font-weight:600; margin-bottom:8px;">Animales</h6>
+            <p style="color:var(--color-texto-suave); font-size:0.85rem;
+                  margin-bottom:16px;">
+                Ver y gestionar todos los animales
+            </p>
+            <a href="{% url 'bov_equi:lista_animales' %}" class="btn btn-secundario btn-sm">
+                Ver animales
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body" style="text-align:center; padding: 32px 20px;">
+            <span class="material-icons" style="font-size:48px; color:#1565C0;
+                     display:block; margin-bottom:12px;">
+                add_circle
+            </span>
+            <h6 style="font-weight:600; margin-bottom:8px;">Nuevo Animal</h6>
+            <p style="color:var(--color-texto-suave); font-size:0.85rem;
+                  margin-bottom:16px;">
+                Registrar un animal nuevo
+            </p>
+            <a href="{% url 'bov_equi:crear_animal' %}" class="btn btn-secundario btn-sm">
+                Registrar
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body" style="text-align:center; padding: 32px 20px;">
+            <span class="material-icons" style="font-size:48px; color:#757575;
+                     display:block; margin-bottom:12px;">
+                admin_panel_settings
+            </span>
+            <h6 style="font-weight:600; margin-bottom:8px;">Administración</h6>
+            <p style="color:var(--color-texto-suave); font-size:0.85rem;
+                  margin-bottom:16px;">
+                Panel de administración Django
+            </p>
+            <a href="/admin/" class="btn btn-secundario btn-sm">
+                Ir al admin
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
