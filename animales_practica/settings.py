@@ -57,7 +57,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'general',
-
+    'bov_equi',
     #'td_dt',
     #'gestion_documental',
     #'bienestar',
