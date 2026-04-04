@@ -1,0 +1,205 @@
+{% extends 'bov_equi/base.html' %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block encabezado %}
+<span class="material-icons">pets</span>
+{{ titulo }}
+{% endblock %}
+
+{% block acciones %}
+<a href="{% url 'bov_equi:lista_animales' %}" class="btn btn-secundario">
+    <span class="material-icons" style="font-size:18px;">arrow_back</span>
+    Volver
+</a>
+{% endblock %}
+
+{% block content %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+
+            <!-- Identificación -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons" style="font-size:18px;">badge</span>
+                    Identificación
+                </div>
+                <div class="card-body">
+
+                    <div class="form-grupo">
+                        <label class="form-label">
+                            Código / Arete <span style="color:#F44336;">*</span>
+                        </label>
+                        {{ form.codigo }}
+                        {% if form.codigo.errors %}
+                        <p style="color:#F44336; font-size:0.8rem; margin-top:4px;">
+                            {{ form.codigo.errors|join:", " }}
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-grupo">
+                        <label class="form-label">Nombre</label>
+                        {{ form.nombre }}
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Especie <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.especie }}
+                        </div>
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Raza <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.raza }}
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Sexo <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.sexo }}
+                        </div>
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Estado <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.estado }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Fechas -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons" style="font-size:18px;">
+                        calendar_today
+                    </span>
+                    Fechas
+                </div>
+                <div class="card-body">
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Fecha nacimiento <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.fecha_nacimiento }}
+                        </div>
+                        <div class="form-grupo">
+                            <label class="form-label">
+                                Fecha ingreso <span style="color:#F44336;">*</span>
+                            </label>
+                            {{ form.fecha_ingreso }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+
+            <!-- Ubicación y filiación -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons" style="font-size:18px;">location_on</span>
+                    Ubicación y filiación
+                </div>
+                <div class="card-body">
+
+                    <div class="form-grupo">
+                        <label class="form-label">Potrero actual</label>
+                        {{ form.potrero_actual }}
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div class="form-grupo">
+                            <label class="form-label">Madre</label>
+                            {{ form.madre }}
+                        </div>
+                        <div class="form-grupo">
+                            <label class="form-label">Padre</label>
+                            {{ form.padre }}
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Foto -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons" style="font-size:18px;">
+                        photo_camera
+                    </span>
+                    Foto del animal
+                </div>
+                <div class="card-body">
+
+                    {% if animal and animal.imagen %}
+                    <img src="{{ animal.imagen.url }}" style="width:100%; border-radius:8px;
+                        object-fit:cover; max-height:150px;
+                        margin-bottom:12px;" alt="Foto actual">
+                    <p style="font-size:0.8rem; color:var(--color-texto-suave);
+                      margin-bottom:12px;">
+                        Foto actual — sube una nueva para reemplazarla
+                    </p>
+                    {% endif %}
+
+                    <div class="form-grupo">
+                        <label class="form-label">Imagen</label>
+                        {{ form.imagen }}
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Observaciones -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="material-icons" style="font-size:18px;">notes</span>
+                    Observaciones
+                </div>
+                <div class="card-body">
+                    <div class="form-grupo" style="margin-bottom:0;">
+                        <label class="form-label">Observaciones generales</label>
+                        {{ form.observaciones }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTONES -->
+    <div style="display:flex; justify-content:flex-end;
+              gap:12px; margin-top:24px;">
+        <a href="{% url 'bov_equi:lista_animales' %}" class="btn btn-secundario">
+            Cancelar
+        </a>
+        <button type="submit" class="btn btn-primario">
+            <span class="material-icons" style="font-size:18px;">save</span>
+            Guardar
+        </button>
+    </div>
+
+</form>
+
+{% endblock %}

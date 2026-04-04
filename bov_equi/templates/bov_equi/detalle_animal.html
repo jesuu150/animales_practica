@@ -1,0 +1,373 @@
+{% extends 'bov_equi/base.html' %}
+
+{% block titulo %}{{ animal.codigo }}{% endblock %}
+
+{% block encabezado %}
+<span class="material-icons">pets</span>
+Hoja de vida — {{ animal.codigo }}
+{% endblock %}
+
+{% block acciones %}
+<div style="display:flex; gap:8px;">
+    <a href="{% url 'bov_equi:editar_animal' animal.pk %}" class="btn btn-primario">
+        <span class="material-icons" style="font-size:18px;">edit</span>
+        Editar
+    </a>
+    <a href="{% url 'bov_equi:lista_animales' %}" class="btn btn-secundario">
+        <span class="material-icons" style="font-size:18px;">arrow_back</span>
+        Volver
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div style="display:grid; grid-template-columns:300px 1fr; gap:24px;">
+
+    <!-- COLUMNA IZQUIERDA — Datos generales -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+
+        <!-- Foto del animal -->
+        <div class="card">
+            <div class="card-body" style="text-align:center; padding:24px;">
+                {% if animal.imagen %}
+                <img src="{{ animal.imagen.url }}" style="width:100%; border-radius:8px; object-fit:cover;
+                      max-height:200px;" alt="Foto de {{ animal.codigo }}">
+                {% else %}
+                <span class="material-icons" style="font-size:80px; color:var(--color-borde);">
+                    pets
+                </span>
+                <p style="color:var(--color-texto-suave); font-size:0.8rem;
+                    margin-top:8px;">
+                    Sin foto
+                </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Datos generales -->
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons" style="font-size:18px;">info</span>
+                Datos generales
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Código</td>
+                        <td style="padding:10px 16px; font-weight:700;">
+                            {{ animal.codigo }}
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Nombre</td>
+                        <td style="padding:10px 16px;">
+                            {{ animal.nombre|default:"—" }}
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Especie</td>
+                        <td style="padding:10px 16px;">{{ animal.especie }}</td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Raza</td>
+                        <td style="padding:10px 16px;">{{ animal.raza }}</td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Sexo</td>
+                        <td style="padding:10px 16px;">
+                            {% if animal.sexo == 'M' %}
+                            <span class="badge badge-macho">Macho</span>
+                            {% else %}
+                            <span class="badge badge-hembra">Hembra</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Nacimiento</td>
+                        <td style="padding:10px 16px;">{{ animal.fecha_nacimiento }}</td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Edad</td>
+                        <td style="padding:10px 16px;">
+                            {{ animal.edad_meses }} meses
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Potrero</td>
+                        <td style="padding:10px 16px;">
+                            {{ animal.potrero_actual|default:"—" }}
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Madre</td>
+                        <td style="padding:10px 16px;">
+                            {% if animal.madre %}
+                            <a href="{% url 'bov_equi:detalle_animal' animal.madre.pk %}"
+                                style="color:var(--color-primario-claro);">
+                                {{ animal.madre.codigo }}
+                            </a>
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+
+                    <tr style="border-bottom:1px solid var(--color-borde);">
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Padre</td>
+                        <td style="padding:10px 16px;">
+                            {% if animal.padre %}
+                            <a href="{% url 'bov_equi:detalle_animal' animal.padre.pk %}"
+                                style="color:var(--color-primario-claro);">
+                                {{ animal.padre.codigo }}
+                            </a>
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:10px 16px; color:var(--color-texto-suave);
+                       font-size:0.82rem; font-weight:600;">Estado</td>
+                        <td style="padding:10px 16px;">
+                            {% if animal.estado == 'ACTIVO' %}
+                            <span class="badge badge-activo">Activo</span>
+                            {% elif animal.estado == 'VENDIDO' %}
+                            <span class="badge badge-vendido">Vendido</span>
+                            {% elif animal.estado == 'MUERTO' %}
+                            <span class="badge badge-muerto">Muerto</span>
+                            {% else %}
+                            <span class="badge badge-descarte">Descarte</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- Observaciones -->
+        {% if animal.observaciones %}
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons" style="font-size:18px;">notes</span>
+                Observaciones
+            </div>
+            <div class="card-body">
+                <p style="font-size:0.9rem; color:var(--color-texto-medio);
+                  line-height:1.6;">
+                    {{ animal.observaciones }}
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- COLUMNA DERECHA — Historial -->
+    <div style="display:flex; flex-direction:column; gap:16px;">
+
+        <!-- Últimos pesos -->
+        <div class="card">
+            <div class="card-header" style="justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="material-icons" style="font-size:18px;">
+                        monitor_weight
+                    </span>
+                    Control de peso
+                </div>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Peso (kg)</th>
+                            <th>Ganancia</th>
+                            <th>C. Corporal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in pesos %}
+                        <tr>
+                            <td>{{ p.fecha }}</td>
+                            <td><strong>{{ p.peso_kg }}</strong></td>
+                            <td>
+                                {% with g=p.ganancia_desde_anterior %}
+                                {% if g is not None %}
+                                {% if g >= 0 %}
+                                <span style="color:#2E7D32;">+{{ g }} kg</span>
+                                {% else %}
+                                <span style="color:#C62828;">{{ g }} kg</span>
+                                {% endif %}
+                                {% else %}
+                                <span style="color:var(--color-texto-suave);">—</span>
+                                {% endif %}
+                                {% endwith %}
+                            </td>
+                            <td>{{ p.condicion_corporal|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px;
+                           color:var(--color-texto-suave);">
+                                Sin registros de peso
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Vacunaciones -->
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons" style="font-size:18px;">vaccines</span>
+                Vacunaciones
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Vacuna</th>
+                            <th>Aplicación</th>
+                            <th>Próxima</th>
+                            <th>Veterinario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for v in vacunas %}
+                        <tr>
+                            <td>{{ v.vacuna }}</td>
+                            <td>{{ v.fecha_aplicacion }}</td>
+                            <td>{{ v.fecha_proxima|default:"—" }}</td>
+                            <td>{{ v.veterinario|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px;
+                           color:var(--color-texto-suave);">
+                                Sin vacunaciones registradas
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Historia clínica -->
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons" style="font-size:18px;">
+                    medical_services
+                </span>
+                Historia clínica
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Diagnóstico</th>
+                            <th>Inicio</th>
+                            <th>Estado</th>
+                            <th>Veterinario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in clinica %}
+                        <tr>
+                            <td>{{ c.diagnostico }}</td>
+                            <td>{{ c.fecha_inicio }}</td>
+                            <td>
+                                {% if c.estado_clinico == 'ACTIVO' %}
+                                <span class="badge" style="background:#FFEBEE; color:#C62828;">
+                                    En tratamiento
+                                </span>
+                                {% elif c.estado_clinico == 'RESUELTO' %}
+                                <span class="badge badge-activo">Resuelto</span>
+                                {% else %}
+                                <span class="badge badge-descarte">Crónico</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ c.veterinario|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px;
+                           color:var(--color-texto-suave);">
+                                Sin historia clínica
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Eventos reproductivos -->
+        <div class="card">
+            <div class="card-header">
+                <span class="material-icons" style="font-size:18px;">favorite</span>
+                Eventos reproductivos
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th>Fecha</th>
+                            <th>Resultado</th>
+                            <th>Técnico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in eventos %}
+                        <tr>
+                            <td>{{ e.get_tipo_evento_display }}</td>
+                            <td>{{ e.fecha }}</td>
+                            <td>
+                                {% if e.resultado == 'POSITIVO' %}
+                                <span class="badge badge-activo">Positivo</span>
+                                {% elif e.resultado == 'NEGATIVO' %}
+                                <span class="badge badge-muerto">Negativo</span>
+                                {% else %}
+                                <span class="badge badge-descarte">Pendiente</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ e.tecnico|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align:center; padding:20px;
+                           color:var(--color-texto-suave);">
+                                Sin eventos reproductivos
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
