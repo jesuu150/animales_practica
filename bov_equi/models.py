@@ -503,3 +503,192 @@ class HistoriaClinica(models.Model):
 
     def __str__(self):
         return f'{self.animal.codigo} | {self.diagnostico} | {self.fecha_inicio}'
+
+
+
+# ─────────────────────────────
+# 10. EVENTO REPRODUCTIVO
+# ─────────────────────────────
+class EventoReproductivo(models.Model):
+
+    TIPOS = [
+        ('CELO',  'Detección de celo'),
+        ('MN',    'Monta natural'),
+        ('IA',    'Inseminación artificial'),
+        ('TE',    'Transferencia embrionaria'),
+        ('DIAG',  'Diagnóstico de gestación'),
+        ('PARTO', 'Parto'),
+        ('OTRO',  'Otro'),
+    ]
+
+    RESULTADOS = [
+        ('POSITIVO',  'Positivo'),
+        ('NEGATIVO',  'Negativo'),
+        ('PENDIENTE', 'Pendiente'),
+    ]
+
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='eventos_reproductivos',
+        verbose_name='Animal'
+    )
+    tipo_evento = models.CharField(
+        max_length=10,
+        choices=TIPOS,
+        verbose_name='Tipo de evento'
+    )
+    fecha = models.DateField(
+        verbose_name='Fecha'
+    )
+    resultado = models.CharField(
+        max_length=10,
+        choices=RESULTADOS,
+        default='PENDIENTE',
+        verbose_name='Resultado'
+    )
+    toro = models.ForeignKey(
+        Animal,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name='eventos_como_padre',
+        verbose_name='Toro / Donante'
+    )
+    tecnico = models.CharField(
+        max_length=120,
+        blank=True,
+        null=True,
+        verbose_name='Técnico responsable'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha',)
+        verbose_name = 'Evento reproductivo'
+        verbose_name_plural = 'Eventos reproductivos'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.get_tipo_evento_display()} | {self.fecha}'
+
+
+# ─────────────────────────────
+# 11. REGISTRO DE LECHE
+# ─────────────────────────────
+class RegistroLeche(models.Model):
+
+    TURNOS = [
+        ('M', 'Mañana'),
+        ('T', 'Tarde'),
+        ('U', 'Único (total del día)'),
+    ]
+
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.CASCADE,
+        related_name='produccion_leche',
+        verbose_name='Animal'
+    )
+    fecha = models.DateField(
+        verbose_name='Fecha'
+    )
+    turno = models.CharField(
+        max_length=1,
+        choices=TURNOS,
+        default='U',
+        verbose_name='Turno'
+    )
+    litros = models.DecimalField(
+        max_digits=7,
+        decimal_places=2,
+        verbose_name='Litros producidos'
+    )
+    observaciones = models.TextField(
+        blank=True,
+        null=True
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha', 'turno')
+        verbose_name = 'Registro de leche'
+        verbose_name_plural = 'Registros de leche'
+
+    def __str__(self):
+        return f'{self.animal.codigo} | {self.litros} L | {self.fecha}'
+
+
+# ─────────────────────────────
+# 12. MOVIMIENTO ECONÓMICO
+# ─────────────────────────────
+class MovimientoEconomico(models.Model):
+
+    TIPOS = [
+        ('INGRESO', 'Ingreso'),
+        ('EGRESO',  'Egreso'),
+    ]
+
+    tipo = models.CharField(
+        max_length=10,
+        choices=TIPOS,
+        verbose_name='Tipo'
+    )
+    concepto = models.CharField(
+        max_length=120,
+        verbose_name='Concepto'
+    )
+    animal = models.ForeignKey(
+        Animal,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name='movimientos',
+        verbose_name='Animal (opcional)'
+    )
+    fecha = models.DateField(
+        verbose_name='Fecha'
+    )
+    valor = models.DecimalField(
+        max_digits=14,
+        decimal_places=2,
+        verbose_name='Valor ($)'
+    )
+    descripcion = models.TextField(
+        blank=True,
+        null=True,
+        verbose_name='Descripción'
+    )
+    comprobante = models.CharField(
+        max_length=80,
+        blank=True,
+        null=True,
+        verbose_name='N° comprobante'
+    )
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    class Meta:
+        ordering = ('-fecha',)
+        verbose_name = 'Movimiento económico'
+        verbose_name_plural = 'Movimientos económicos'
+
+    def __str__(self):
+        return f'{self.tipo} | {self.concepto} | ${self.valor} | {self.fecha}'
